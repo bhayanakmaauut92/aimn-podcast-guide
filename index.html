@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIMN Podcast — Format & Topics Guide</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0a0a0f;
+      color: #e0e0e0;
+      line-height: 1.7;
+    }
+
+    /* Top brand bar */
+    .brand-bar {
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+      padding: 3px 0;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 48px 0 32px;
+      text-align: center;
+      border-bottom: 1px solid #1a1a2e;
+    }
+
+    .logo {
+      font-size: 14px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: #5eead4;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      color: #94a3b8;
+      font-size: 16px;
+    }
+
+    main {
+      padding: 40px 0 80px;
+    }
+
+    section {
+      margin-bottom: 48px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #5eead4;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #1a1a2e;
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 12px;
+      margin-top: 28px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      color: #cbd5e1;
+    }
+
+    strong {
+      color: #fff;
+    }
+
+    em {
+      color: #94a3b8;
+    }
+
+    /* Episode structure table */
+    .episode-table {
+      display: grid;
+      grid-template-columns: 1fr 80px 1fr;
+      gap: 0;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .episode-table .header {
+      background: #0d9488;
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 12px 16px;
+    }
+
+    .episode-table .cell {
+      padding: 14px 16px;
+      border-top: 1px solid #1e293b;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .episode-table .row-label {
+      font-weight: 600;
+      color: #fff;
+    }
+    .episode-table .row-duration {
+      color: #5eead4;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 13px;
+    }
+    .episode-table .row-desc {
+      color: #cbd5e1;
+    }
+
+    .episode-table .row:nth-child(even) .cell {
+      background: #0f0f1a;
+    }
+
+    .total-time {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 15px;
+      color: #5eead4;
+      font-weight: 600;
+    }
+
+    /* Ordered list - topic steps */
+    .topic-steps {
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .topic-steps li {
+      counter-increment: step;
+      padding: 12px 0 12px 42px;
+      position: relative;
+      color: #cbd5e1;
+      border-bottom: 1px solid #1a1a2e;
+    }
+
+    .topic-steps li:last-child {
+      border-bottom: none;
+    }
+
+    .topic-steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 28px;
+      height: 28px;
+      background: #0d9488;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Golden rule block */
+    .golden-rule {
+      background: linear-gradient(135deg, #0f172a 0%, #0a0a1a 100%);
+      border-left: 4px solid #0d9488;
+      border-radius: 0 10px 10px 0;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .golden-rule p {
+      margin-bottom: 8px;
+    }
+
+    .golden-rule ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 12px;
+    }
+
+    .golden-rule ul li {
+      padding: 6px 0 6px 24px;
+      position: relative;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .golden-rule ul li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: #5eead4;
+    }
+
+    /* Topic cards */
+    .topic-card {
+      background: #0f0f1a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 24px;
+      transition: border-color 0.2s;
+    }
+
+    .topic-card:hover {
+      border-color: #0d9488;
+    }
+
+    .topic-card h3 {
+      margin-top: 0;
+      font-size: 17px;
+    }
+
+    .topic-card .description {
+      color: #cbd5e1;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .topic-card .reference {
+      background: #1a1a2e;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #94a3b8;
+      word-break: break-all;
+      margin-bottom: 16px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    .topic-card .reference a {
+      color: #5eead4;
+      text-decoration: none;
+    }
+
+    .topic-card .reference a:hover {
+      text-decoration: underline;
+    }
+
+    .topic-card .questions-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #5eead4;
+      margin-bottom: 8px;
+    }
+
+    .topic-card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .topic-card ul li {
+      padding: 5px 0 5px 20px;
+      position: relative;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .topic-card ul li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: #5eead4;
+    }
+
+    /* Ryan's take */
+    .ryans-take {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+
+    .ryans-take .label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #f59e0b;
+      margin-bottom: 4px;
+    }
+
+    .ryans-take .text {
+      color: #e0e0e0;
+      font-style: italic;
+      font-size: 14px;
+    }
+
+    /* Bonus tag */
+    .bonus-tag {
+      display: inline-block;
+      background: #f59e0b;
+      color: #000;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    /* Before we record */
+    .tech-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 16px;
+    }
+
+    .tech-box .column {
+      background: #0f0f1a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .tech-box .column h3 {
+      margin-top: 0;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .tech-box .column ol,
+    .tech-box .column ul {
+      padding-left: 18px;
+    }
+
+    .tech-box .column ol li,
+    .tech-box .column ul li {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .tech-box .column a {
+      color: #5eead4;
+    }
+
+    footer {
+      border-top: 1px solid #1a1a2e;
+      padding: 24px 0;
+      text-align: center;
+      color: #475569;
+      font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      .episode-table {
+        grid-template-columns: 1fr 70px 1fr;
+      }
+      .episode-table .header {
+        font-size: 11px;
+        padding: 10px 12px;
+      }
+      .episode-table .cell {
+        font-size: 13px;
+        padding: 10px 12px;
+      }
+      .tech-box {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 28px;
+      }
+      .topic-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="brand-bar"></div>
+
+<div class="container">
+  <header>
+    <div class="logo">AIMN</div>
+    <h1>Format &amp; Topics Guide</h1>
+    <p class="tagline">For Guests &amp; Speakers</p>
+  </header>
+
+  <main>
+
+    <!-- Welcome -->
+    <section>
+      <h2>Welcome to AIMN</h2>
+      <p>AIMN (AI Marketing News) is the ESPN/SportsCentre of AI Business News — three business operators talking about what AI actually means for people like us. No Silicon Valley hype, no doomer talk. Practical, real, useful.</p>
+    </section>
+
+    <!-- Episode Structure -->
+    <section>
+      <h2>Episode Structure</h2>
+
+      <div class="episode-table">
+        <div class="header cell">Segment</div>
+        <div class="header cell">Time</div>
+        <div class="header cell">What Happens</div>
+
+        <div class="row">
+          <div class="cell row-label">Free-Form Discussion</div>
+          <div class="cell row-duration">~15 min</div>
+          <div class="cell row-desc">Open conversation. If something from a previous topic sparks more discussion, this is the time. No agenda — just natural conversation.</div>
+        </div>
+
+        <div class="row">
+          <div class="cell row-label">Topic 1</div>
+          <div class="cell row-duration">~8-10 min</div>
+          <div class="cell row-desc">Ryan introduces the topic (~30 sec), each guest speaks for 3-5 min, then 5 min of open discussion among all three.</div>
+        </div>
+
+        <div class="row">
+          <div class="cell row-label">Topic 2</div>
+          <div class="cell row-duration">~8-10 min</div>
+          <div class="cell row-desc">Same format: intro → each guest speaks → group discussion.</div>
+        </div>
+
+        <div class="row">
+          <div class="cell row-label">Topic 3</div>
+          <div class="cell row-duration">~8-10 min</div>
+          <div class="cell row-desc">Same format.</div>
+        </div>
+
+        <div class="row">
+          <div class="cell row-label">Wrap-Up</div>
+          <div class="cell row-duration">~5 min</div>
+          <div class="cell row-desc">Key takeaways, closing thoughts.</div>
+        </div>
+      </div>
+
+      <div class="total-time">Total: ~45–60 min</div>
+
+      <h3>How Each Topic Works</h3>
+      <ol class="topic-steps">
+        <li><strong>Ryan introduces</strong> — brief setup of the topic, maybe a reference link or news item</li>
+        <li><strong>Each guest speaks 3–5 min</strong> — your perspective, experience, take. No need to fill the time if you've said what you need to.</li>
+        <li><strong>Group discussion</strong> (~5 min) — push back, agree, build on each other's points, ask questions. This is where the best content lives.</li>
+      </ol>
+    </section>
+
+    <!-- Golden Rule -->
+    <section>
+      <h2>The Golden Rule: Economy of Words</h2>
+
+      <div class="golden-rule">
+        <p><strong>Be concise.</strong> Every extra word is something we cut in post. This isn't a regular business meeting — you don't need to communicate as much as you normally would.</p>
+        <p>Think of it like design: more white space = a more elegant design. Similarly, <strong>quiet space and concise speech leads to more defined, sharper ideas.</strong> Silence between thoughts is your friend. You don't need to fill every gap.</p>
+
+        <ul>
+          <li><strong>State your point cleanly, then stop</strong></li>
+          <li><strong>Don't repeat yourself</strong> for emphasis — let the idea land</li>
+          <li><strong>If someone else covers</strong> what you were going to say, just add to it or pass</li>
+          <li><strong>Short takes &gt; long explanations</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Topics -->
+    <section>
+      <h2>Topics for This Episode</h2>
+
+      <div class="topic-card">
+        <h3>1. Project Glasswing &amp; Mythos Availability</h3>
+        <p class="description">Google's <strong>Project Glasswing</strong> and <strong>Mythos</strong> — AI transparency/interpretability tools becoming available for a limited time. What does it mean for businesses? How does model transparency affect trust, adoption, and decision-making?</p>
+        <div class="reference">🔗 <a href="https://youtube.com/shorts/jYNvbdsfJDE?si=3wpE92y5H5KghN0Q" target="_blank">https://youtube.com/shorts/jYNvbdsfJDE</a></div>
+        <div class="questions-label">Questions to think about</div>
+        <ul>
+          <li>Have you used any AI transparency tools? What did you learn?</li>
+          <li>Does knowing <em>how</em> an AI reached a conclusion change whether you act on it?</li>
+          <li>For your business — do you need AI to be explainable, or just reliable?</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <h3>2. AI is Accelerating: Faster Releases, Smarter Models</h3>
+        <p class="description">"4.8 rolled out faster" — release cycles are shrinking, models are getting smarter faster. What does Moore's Law look like in the age of AI? Where are we on the curve?</p>
+        <div class="reference">🔗 <a href="https://youtube.com/shorts/k1sx8mWjpsU?si=GSuTGEHd8z4e8Yzj" target="_blank">https://youtube.com/shorts/k1sx8mWjpsU</a><br>🔗 <a href="https://youtu.be/QvN6Tu6dHYM?si=kHpa3LrBdwz-qjz7" target="_blank">https://youtu.be/QvN6Tu6dHYM</a></div>
+        <div class="questions-label">Questions to think about</div>
+        <ul>
+          <li>Have you noticed the pace of AI releases accelerating in your work?</li>
+          <li>What's your prediction for where models will be in 6 months? 12 months?</li>
+          <li>Is faster always better? When does speed become a problem for businesses?</li>
+          <li>How does this affect your buying decisions (build vs buy, which provider)?</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <h3>3. Chinese AI Models: Why Cheap &amp; Open-Source?</h3>
+        <p class="description">DeepSeek, Qwen, and other Chinese models are releasing at fractions of the cost of Western counterparts — and they're open-sourcing them. Why?</p>
+
+        <div class="ryans-take">
+          <div class="label">Ryan's Take</div>
+          <div class="text">"They're building their own infrastructure so they're not reliant on other countries. Making it free makes it grow faster."</div>
+        </div>
+
+        <div class="reference">🔗 <a href="https://youtu.be/RdqYvdT74i0?si=Ys-suQ4WNT-gIV-h" target="_blank">https://youtu.be/RdqYvdT74i0</a></div>
+        <div class="questions-label">Questions to think about</div>
+        <ul>
+          <li>Do you agree with Ryan's take? What other motivations might be at play?</li>
+          <li>What does this mean for Western AI companies?</li>
+          <li>For your business — does it matter where an AI model comes from?</li>
+          <li>What's the long game here — talent acquisition, ecosystem lock-in, geopolitical influence?</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <h3>4. The Fidelity &amp; Microsoft $300B AI Partnership</h3>
+        <p class="description">Fidelity ($5T assets under management) partnered with Microsoft on a massive AI deployment. What does enterprise-scale AI adoption look like in practice?</p>
+        <div class="reference">🔗 <a href="https://youtu.be/v6MWNrVbM4E?si=ascdQWg8O9CNK9tC" target="_blank">https://youtu.be/v6MWNrVbM4E</a></div>
+        <div class="questions-label">Questions to think about</div>
+        <ul>
+          <li>What does a $300B AI partnership actually <em>do</em> at the ground level?</li>
+          <li>How does Fidelity's approach differ from what a small business would do?</li>
+          <li>What's the template here for other industries?</li>
+          <li>What are the risks when legacy institutions rush into AI?</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <h3>5. The Future of SaaS</h3>
+        <p class="description">AI is eating software. Is the SaaS model as we know it changing? What happens when AI agents replace the UI layer?</p>
+        <div class="reference">🔗 Naval podcast — <a href="https://youtu.be/v6MWNrVbM4E?si=ascdQWg8O9CNK9tC" target="_blank">https://youtu.be/v6MWNrVbM4E</a></div>
+        <div class="questions-label">Questions to think about</div>
+        <ul>
+          <li>Will AI kill the SaaS subscription model? What replaces it?</li>
+          <li>Are we moving from "software as a service" to "outcome as a service"?</li>
+          <li>What happens to customer acquisition when AI agents can make buying decisions?</li>
+          <li>For a business owner — is this an opportunity or a threat?</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <h3>6. Layoffs &amp; the AI Slop Crisis</h3>
+        <p class="description">George Hotz calls it <strong>"The Eternal Sloptember"</strong> — AI agents that <em>can't</em> actually program but produce output that looks convincing. Layoffs in 2026 are accelerating as companies buy into the agent hype. The result: more code, more apps, more features — but a golden era for slop and a dark age for quality.</p>
+        <p class="description">Hotz tried agents for 6 months (wrote tinygrad, reversed USB↔PCIe) and concluded he could've done it faster manually. His take: agents frontload progress, then give you a slot-machine lever to pull for polish. It never quite gets there.</p>
+
+        <div class="reference">
+          🎬 Video — <a href="https://youtu.be/f1jlJCNgtOg" target="_blank">Layoffs are getting Wild (ft. Big A) — ThePrimeTime</a><br>
+          📝 Source — <a href="https://geohot.github.io/blog/jekyll/update/2026/05/24/the-eternal-sloptember.html" target="_blank">George Hotz — The Eternal Sloptember</a>
+        </div>
+
+        <div class="ryans-take">
+          <div class="label">Key Tension</div>
+          <div class="text">"Agents will end up producing more code, more apps, and more features than ever before. It is a golden era for buckets and buckets of slop, and a dark age for gems of quality." — George Hotz</div>
+        </div>
+
+        <div class="questions-label">Questions to think about</div>
+        <ul>
+          <li>Have you seen AI-produced code or content that looked right but was actually broken?</li>
+          <li>In your business — can you tell the difference between real output and convincing slop?</li>
+          <li>Hotz says high performers can error-correct but bottom performers produce 10x slop with agents. Does that match what you've observed?</li>
+          <li>Apple is pushing AI on all their engineers — will macOS get better or worse in the next 2 years?</li>
+          <li>Is this a real productivity revolution or a costly mistake that organizations are making out of FOMO?</li>
+        </ul>
+      </div>
+
+      <div class="topic-card" style="border-color: #f59e0b33;">
+        <div class="bonus-tag">Bonus</div>
+        <h3>Cybersecurity &amp; AI</h3>
+        <p class="description">Prompt injection is the biggest cybersecurity risk facing AI systems today. Attackers can trick LLMs into overriding safety instructions, leaking data, or executing unintended actions.</p>
+        <div class="reference">🔗 <a href="https://youtube.com/shorts/k1sx8mWjpsU" target="_blank">https://youtube.com/shorts/k1sx8mWjpsU</a></div>
+        <div class="questions-label">Questions to think about</div>
+        <ul>
+          <li>Are you worried about AI security in your business?</li>
+          <li>What's your current approach to AI governance?</li>
+          <li>How do you balance accessibility (let people use AI freely) with security?</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Before We Record -->
+    <section>
+      <h2>Before We Record</h2>
+
+      <div class="tech-box">
+        <div class="column">
+          <h3>⚙️ Technical (OBS Workflow)</h3>
+          <ol>
+            <li>Install OBS from <a href="https://obsproject.com" target="_blank">obsproject.com</a> — free, takes 2 min</li>
+            <li>Ryan will send you the one-time settings to paste in</li>
+            <li>At the start of recording: <strong>everyone clap on 3</strong> — this syncs our files in editing</li>
+            <li>Record the whole thing, don't stop/pause</li>
+            <li>After we finish, upload your raw file to the shared folder Ryan sends you</li>
+          </ol>
+        </div>
+
+        <div class="column">
+          <h3>🧠 Mindset</h3>
+          <ul>
+            <li>Be yourself. Business operators talking to business operators.</li>
+            <li>Don't prepare a script — know your take, speak naturally.</li>
+            <li>Economy of words. Silence is productive.</li>
+            <li>Disagree openly — the best content comes from real debate.</li>
+            <li>The audience is business owners and marketers, not AI researchers.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    AIMN — AI Marketing News
+  </footer>
+</div>
+
+</body>
+</html>
